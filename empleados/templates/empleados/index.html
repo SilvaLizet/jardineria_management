@@ -1,0 +1,105 @@
+{% extends 'empleados/base.html' %}
+
+{% block title %}Todos los Empleados{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h3">
+                <i class="fas fa-users me-2"></i>Todos los Empleados
+            </h1>
+            <!-- SIN BOTÓN DUPLICADO -->
+        </div>
+
+        {% if empleados %}
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-table me-2"></i>Lista de Empleados Registrados
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover table-bordered">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>#</th>
+                                <th>Nombre</th>
+                                <th>Apellido</th>
+                                <th>Puesto</th>
+                                <th>Teléfono</th>
+                                <th>Fecha Contratación</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for empleado in empleados %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td><strong>{{ empleado.nom_emp }}</strong></td>
+                                <td><strong>{{ empleado.ap_emp }}</strong></td>
+                                <td>{{ empleado.puesto_emp }}</td>
+                                <td>{{ empleado.tel_emp }}</td>
+                                <td>{{ empleado.fecha_contrat_emp|date:"d/m/Y" }}</td>
+                                <td class="table-actions">
+                                    <button type="button" class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#modalVer{{ empleado.id_emp }}">
+                                        <i class="fas fa-eye"></i> Ver
+                                    </button>
+                                    <a href="{% url 'editar_empleado' empleado.id_emp %}" class="btn btn-warning btn-sm">
+                                        <i class="fas fa-edit"></i> Editar
+                                    </a>
+                                    <a href="{% url 'eliminar_empleado' empleado.id_emp %}" class="btn btn-danger btn-sm">
+                                        <i class="fas fa-trash"></i> Eliminar
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <!-- Modal para ver detalles -->
+                            <div class="modal fade" id="modalVer{{ empleado.id_emp }}" tabindex="-1">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header bg-info text-white">
+                                            <h5 class="modal-title"><i class="fas fa-eye me-2"></i>Detalles del Empleado</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <div class="row text-center mb-3">
+                                                <div class="col-12">
+                                                    <h4>{{ empleado.nom_emp }} {{ empleado.ap_emp }}</h4>
+                                                    <p class="text-muted">{{ empleado.puesto_emp }}</p>
+                                                </div>
+                                            </div>
+                                            <hr>
+                                            <div class="row">
+                                                <div class="col-12">
+                                                    <p><strong><i class="fas fa-briefcase me-2"></i>Puesto:</strong> {{ empleado.puesto_emp }}</p>
+                                                    <p><strong><i class="fas fa-phone me-2"></i>Teléfono:</strong> {{ empleado.tel_emp }}</p>
+                                                    <p><strong><i class="fas fa-calendar me-2"></i>Fecha Contratación:</strong> {{ empleado.fecha_contrat_emp|date:"d/m/Y" }}</p>
+                                                    <p><strong><i class="fas fa-id-card me-2"></i>ID Empleado:</strong> {{ empleado.id_emp }}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                                                <i class="fas fa-times me-1"></i>Cerrar
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="alert alert-info text-center">
+            <h4><i class="fas fa-info-circle me-2"></i>No hay empleados registrados</h4>
+            <p>Usa el botón <strong>"Agregar Empleado"</strong> en la barra de navegación superior para agregar el primer empleado.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
